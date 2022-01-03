@@ -1,0 +1,25 @@
+{
+  "title": "Flutter",
+  "closed": false,
+  "archived": false,
+  "created_at": "2021-12-28",
+  "comments": [
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-12-28",
+      "body_markdown": "## 公式ドキュメント\n\nhttps://flutter.dev/\n\n## ベストプラクティス\n\nhttps://www.geeksforgeeks.org/flutter-file-structure/\n\nhttps://qiita.com/code-cutlass/items/f8a19878a215f2f932a9\n\nhttps://zenn.dev/geerpm/articles/dc6a3eda07ff7c\n\nhttps://api.flutter.dev/flutter/material/ButtonStyle-class.html\n\nhttps://qiita.com/bow_arrow/items/796b664cf40faa047e96\n\nhttps://zenn.dev/seya/articles/0c435350d3f7c8\n\n## 作ってみた\n\nhttps://zenn.dev/shota1995m/articles/ebd05d4198d88a\n\n## 不具合修正Tips\n\nhttps://qiita.com/surasurag/items/0b08ba4f10b2517c293f\n",
+      "body_updated_at": "2022-01-01"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2022-01-01",
+      "body_markdown": "## Firebase 連携\n\n1. FlutterFireというライブラリが担当\n2. flutterfire configureとコマンドをうつのみ\n3. FlutterFire UI->ログインページなども簡単に生成できる\n\n## アイコン設定\n\n\n1. flutter_launcher_iconsを追加\n2. `flutter pub run flutter_launcher_icons:main` を実行\n",
+      "body_updated_at": "2022-01-01"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2022-01-01",
+      "body_markdown": "## テスト\n\nhttps://qiita.com/takeshi_hirosue/items/d156c38f81d4a5289e64"
+    }
+  ]
+}

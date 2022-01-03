@@ -1,0 +1,41 @@
+{
+  "title": "Terraform0.11→0.13の際の雑まとめ",
+  "closed": true,
+  "archived": false,
+  "created_at": "2021-02-05",
+  "comments": [
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-05",
+      "body_markdown": "# 公式ドキュメント\n\nhttps://www.terraform.io/upgrade-guides/0-12.html\n\n## 基本コマンド\n\n### 初期化\n\n`terraform init`\n\n### 変更内容を確認\n\n`terraform plan`\n\n### 変更内容を反映\n\n`terraform apply`\n\n# Warning\n\n> \"${var.app_name}\"\n\n一括置換で置換\n\n### VSCode\n\n正規表現: `\"${(.*)}\"`\n置換後の表現: `$1`\n\n注意点としては\n\n> [ \"${var.app_name}\",  \"${var.app_name2}\"]\n\nといった表現があると置換後に\n\n>  [var.app_name}\",  \"${var.app_name2]\n\n↑のような表現になるので注意。\nその際には `}\",  \"${` を検索して置換すれば良い。\n\n> \"${var.app_name}-main\"\n\nどうやら変数と文字列を混ぜて書くパターンがなくなった模様。\n自分はjoinで次のように書くことで乗り切ったが、良いパターンなのかわかっていない。\n\n> join(\"\", var.app_name, \"-main\")\n\n# Error\n\n> ECS Task Definition container_definitions is invalid: Error decoding JSON: invalid character 'w' looking for beginning of value",
+      "body_updated_at": "2021-02-05"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-05",
+      "body_markdown": "# Error\n\n> ECS Task Definition container_definitions is invalid: Error decoding JSON: invalid character 'w' looking for beginning of value\n\n> ECS Task Definition container_definitions is invalid: Error decoding JSON: invalid character 'p' looking for beginning of value\n\n> ECS Task Definition container_definitions is invalid: Error decoding JSON: invalid character 'a' looking for beginning of value\n\n## jsonに入れている変数について\n\n> \"${aws_region}\"\n\nこのような形の変数定義をしているのであれば、他の.tfのファイルでは置換を行うが、jsonファイルは行わなくても良いことがわかった。\n普通にJSONの形式エラー。\n\n## 参考資料\n\nhttps://github.com/hashicorp/terraform-provider-aws/issues/3748",
+      "body_updated_at": "2021-02-06"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-06",
+      "body_markdown": "## jsonに入れている変数について\n\n> \"${aws_region}\"\n\nこのような形の変数定義をしているのであれば、他の.tfのファイルでは置換を行うが、jsonファイルは行わなくても良いことがわかった。"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-06",
+      "body_markdown": ">     Name = \"${var.app_name}-elb\"\n\nこういう形式のものが残っているが、なぜかwarningが出ない？\nなぜだw"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-06",
+      "body_markdown": "ひとまずこれで終了にしちゃおう。"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-04-19",
+      "body_markdown": "将来的に変数ファイルに定義されていない変数を使えないようになるので注意が必要。\nもしそれでも使う場合は TF_VARS_ をプレフィックスとして定義する必要があるらしい。\n\n\n```\nThe root module does not declare a variable named \"region\" but a value was\nfound in file \"terraform.tfvars\". To use this value, add a \"variable\" block to\nthe configuration.\n\nUsing a variables file to set an undeclared variable is deprecated and will\nbecome an error in a future release. If you wish to provide certain \"global\"\nsettings to all configurations in your organization, use TF_VAR_...\nenvironment variables to set these instead.\n```",
+      "body_updated_at": "2021-04-19"
+    }
+  ]
+}

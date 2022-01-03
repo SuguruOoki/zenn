@@ -1,0 +1,19 @@
+{
+  "title": "MySQLでカンマで入れられてしまったカラムを分割してリレーションに置き換える",
+  "closed": true,
+  "archived": false,
+  "created_at": "2021-02-11",
+  "comments": [
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-11",
+      "body_markdown": "# 概要\n\n最初に `[1,2,3]` と言った形式で、修められてしまったカラムが存在するとして、それを後からちゃんとテーブルを作成して置き換えるとしたらどのようにしたら良いものか迷ったので、いったんここに書き殴ることにした。"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-11",
+      "body_markdown": "```sql\nSELECT \n\tid,\n      concat(id,'-',REPLACE(REPLACE(SUBSTRING_INDEX(SUBSTRING_INDEX({辛いカラム名}, \",\", L.`index`), \",\", -1), '[', ''), ']', '')) AS {辛いカラム名}\n   FROM {辛いカラムをもつテーブル名}\n   CROSS JOIN (\n           SELECT 1 AS `index`\n     UNION SELECT 2\n     UNION SELECT 3\n  ) L\n ORDER BY id\n;\n```\n\nあとはこれを使って、INSERT文を構築\nさらに新しく作成したリレーションテーブルに移行していくことが必要",
+      "body_updated_at": "2021-02-11"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "title": "iPadで開発するために環境を揃えてみる\n",
+  "closed": true,
+  "archived": false,
+  "created_at": "2020-12-01",
+  "comments": [
+    {
+      "author": "ohkisuguru",
+      "created_at": "2020-12-01",
+      "body_markdown": "# 概要\n\n## アプリ\n\niSH: ash環境をiPad内に用意できるアプリ。\n\n## ツール\n\n* Docker → `apk add docker`\n* docker-compose → `apk add docker-compose`\n* yarn → `apk add yarn`\n\nまずはここを揃えられるか"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2020-12-02",
+      "body_markdown": "# 問題が起きた\n\n\nDockerを起動しなきゃいけないが、起動できないw\n一般的なLinuxのsystemctl的なやつで起動する必要がある。\nあともしかしたらsudoも入れた方が良いのかもしれない。\n\n\n↓より `openrc` というのが ash というかalpineで利用するsystemctl的なやつっぽい？\n\nhttps://blog.adachin.me/archives/4177\n\n\nということで `apk add openrc`\n\nコマンドの公式ドキュメントはこちら\nhttp://wiki.alpinelinux.org/wiki/Alpine_Linux_Init_System",
+      "body_updated_at": "2020-12-02"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2020-12-02",
+      "body_markdown": "\n# どうやらエラーが出るのがデフォっぽい\n\n確かに\n`grep: /proc/modules: No such file or directory`\n`hwdrivers needs non existent service dev`\nと出るw\n\n## 必要な対応らしい\n\n\n```\n~ # sed -i 's/#rc_sys=\"\"/rc_sys=\"lxc\"/g' /etc/rc.conf\n~ # echo 'rc_provide=\"loopback net\"' >> /etc/rc.conf\n~ # sed -i 's/^#\\(rc_logger=\"YES\"\\)$/\\1/' /etc/rc.conf\n~ # sed -i '/tty/d' /etc/inittab \n~ # sed -i 's/hostname $opts/# hostname $opts/g' /etc/init.d/hostname\n~ # sed -i 's/mount -t tmpfs/# mount -t tmpfs/g' /lib/rc/sh/init.sh \n~ # sed -i 's/cgroup_add_service /# cgroup_add_service /g' /lib/rc/sh/openrc-run.sh\n~ # touch /run/openrc/softlevel\n```\n"
+    }
+  ]
+}

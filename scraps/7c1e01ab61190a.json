@@ -1,0 +1,14 @@
+{
+  "title": "GoogleCalendarのAPIが403になる",
+  "closed": true,
+  "archived": false,
+  "created_at": "2021-04-05",
+  "comments": [
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-04-05",
+      "body_markdown": "# 概要\n\n- [ ] GoogleCalendarのスコープ\n- [ ] GoogleCalendarAPIが有効になっていない\n- [ ] JavaScriptの許可URL, RedirectURI→ほとんど一緒\n- [ ] 必要なScope権限が足りない→ほとんど一緒\n- [ ] callbackURLが間違っていないか\n- [ ] 証明書が切れていること→証明書を発行して当ててみる\n- [ ] ALBなどで制限をかけていないか\n\nhttps://developers.google.com/calendar/v3/errors\n\n",
+      "body_updated_at": "2021-04-05"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Laravel Redis",
+  "closed": true,
+  "archived": false,
+  "created_at": "2020-12-29",
+  "comments": [
+    {
+      "author": "ohkisuguru",
+      "created_at": "2020-12-29",
+      "body_markdown": "# Laravelのキャッシュをちゃんと触る\n\n現状主に触っているのがversion7なので、7について調べる\n\n## Cache\n\nhttps://readouble.com/laravel/7.x/ja/cache.html\n\n## Redis\n\nhttps://readouble.com/laravel/7.x/ja/redis.html#configuration",
+      "body_updated_at": "2020-12-29"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2020-12-29",
+      "body_markdown": "# 基本的な使い方\n\n1. Cacheの保存\n2. キーによる値の取り出し\n3. 2を利用してAPIのレスポンスを行う\n\n上記の基本的な流れは変わらない\n\n## Cache方法の選択\n\n1. ファイル\n2. Redis(KVS)→AWSならDynamoDBもありなのかもしれない\n3. RDB\n\n速度を求めて、さらにWEBサーバーが複数になったときのことを考えるなら2が良さそう",
+      "body_updated_at": "2020-12-29"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2020-12-29",
+      "body_markdown": "# paginateはかなりコストが高い\n\nここに情報の変更が少ないのであれば、積極的に使っても良いかもしれない"
+    }
+  ]
+}

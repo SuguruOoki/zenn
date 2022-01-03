@@ -1,0 +1,14 @@
+{
+  "title": "larastan",
+  "closed": true,
+  "archived": false,
+  "created_at": "2021-02-26",
+  "comments": [
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-26",
+      "body_markdown": "# PHPStan\n\nhttps://phpstan.org/\n基本的には、こちらのLaravel用のラッパーとなる\n\n# 公式\n\n## GitHub\n\nhttps://github.com/nunomaduro/larastan\n\n# 拡張\n\nhttps://phpstan.org/user-guide/stub-files\nhttps://nextat.co.jp/staff/archives/262",
+      "body_updated_at": "2021-02-26"
+    }
+  ]
+}

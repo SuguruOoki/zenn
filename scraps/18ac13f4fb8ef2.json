@@ -1,0 +1,41 @@
+{
+  "title": "TerraformでAWSのバックエンドAPIのセキュリティを固める",
+  "closed": true,
+  "archived": false,
+  "created_at": "2021-02-06",
+  "comments": [
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-06",
+      "body_markdown": "# 概要\n\n攻撃を受けたりするのを防ぐためにAPIのアクセスをパブリックからもう少し絞る\n\n# 選択肢\n\n1. ALBでパスを使って制限を行う\n2. AWS WAFを使うように修正を行う\n3. フロントエンドから独自のHTTPヘッダーをつけるようにして、そのヘッダーがなければ、基本的に全般のアクセスを拒否(APIのアクセスを制限する場合にのみ有効)\n\nといった選択肢が多分ある。\nNginxで制限する方法も考えたが、よく考えるとALBを噛ませている時点でアクセスが全てそこからになってしまうため、意味がない。",
+      "body_updated_at": "2021-02-06"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-06",
+      "body_markdown": "# 要件\n\n1. API配下のパスは制限したい\n2. 管理画面については社員がどこからでもアクセスできるようにしたい(日本国内とかには制限しても良いかも)\n3\n\n\n# path指定\n\nhttps://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lb_listener#path\n"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-06",
+      "body_markdown": "# ALBによる制限\n\nhttps://dev.classmethod.jp/articles/alb-listerrule-iprestrict/\n\n> 特定パスのIPアドレス制限はAWS WAFでも可能です。AWS WAFと比較するとAWS WAFの料金が不要である点や、固定レスポンスを利用できる点で優れています。制限したいIPアドレスが多い場合はAWS WAFが適している\n\nこれをterraformの設定で行うと良さそう\n\n\nhttps://qiita.com/tt2004d/items/6ffd26612f6c9c9ba047\n\n# 公式ドキュメント\n\nhttps://docs.aws.amazon.com/ja_jp/elasticloadbalancing/latest/application/load-balancer-listeners.html",
+      "body_updated_at": "2021-02-06"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-06",
+      "body_markdown": "# ALBで制限する\n\n## 日本国内のみにしたい\n\nIPアドレスを使った制限をするしかないが\n\nhttp://www.cgis.biz/tools/access/\n\nここのサイトに並んでいる日本に割り当てられているアドレスの数を見ると、これをALBに設定するのはかなりきつい。\nこれやるなら素直にWAFを使った方が良さそうな気もする。"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-06",
+      "body_markdown": "# ALBで制限する\n\n## 日本国内のみにしたい\n\nIPアドレスを使った制限をするしかないが\n\nhttp://www.cgis.biz/tools/access/\n\nここのサイトに並んでいる日本に割り当てられているアドレスの数を見ると、これをALBに設定するのはかなりきつい。\nこれやるなら素直にWAFを使った方が良さそうな気もする。\n\nhttps://qiita.com/non0311/items/21516b8bdc0a0fca69fb\n\n↑設定する方法として一覧はこちらが良さそうだった。",
+      "body_updated_at": "2021-02-06"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-06",
+      "body_markdown": "https://dev.classmethod.jp/articles/advanced-request-routing-for-alb/\n\nなるほど。NOT条件が使えないのか。"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Nuxt.js Storybook素振り",
+  "closed": true,
+  "archived": false,
+  "created_at": "2020-11-22",
+  "comments": [
+    {
+      "author": "ohkisuguru",
+      "created_at": "2020-11-22",
+      "body_markdown": "まともにstorybookを運用するための素振りをしているけど、typescript入れるところがまだ足りぬかもしれぬ。"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2020-11-22",
+      "body_markdown": "![](https://storage.googleapis.com/zenn-user-upload/blqyvz6rsxd5b3uxn7tcidi33tlv)\n\nなるほど。こうなるのか。\n同じ画面に複数のコンポーネントが並ぶわけではないのねw"
+    }
+  ]
+}

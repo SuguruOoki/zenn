@@ -1,0 +1,19 @@
+{
+  "title": "PHP 8 JIT Compileについて",
+  "closed": true,
+  "archived": false,
+  "created_at": "2021-11-10",
+  "comments": [
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-11-10",
+      "body_markdown": "PHP8 JIT Compile"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-11-10",
+      "body_markdown": "https://stitcher.io/blog/php-8-jit-setup\n\nhttps://arkadiuszkondas.com/compiling-php-8-from-source-with-jit-support/\n\nhttps://qiita.com/mpyw/items/731e710342faf4513776\n\nhttps://dev.to/jackmiras/laravel-with-php7-4-in-an-alpine-container-3jk6",
+      "body_updated_at": "2021-11-10"
+    }
+  ]
+}

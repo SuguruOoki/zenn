@@ -1,0 +1,78 @@
+{
+  "title": "Goをやっていき。",
+  "closed": true,
+  "archived": false,
+  "created_at": "2021-01-24",
+  "comments": [
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-01-24",
+      "body_markdown": "# Go をやっていく\n\n## 公式のチュートリアル(Tour of Go)\n\nhttps://go-tour-jp.appspot.com/list\n\n## 公式ドキュメント\n\nhttps://golang.org/doc/\n\n## 標準パッケージ一覧\n\nhttps://golang.org/pkg/\n\n### 注意事項\n\n1. 基本的な文法をここでカバー\n2. 詳細についてはもっと別なところでやる必要がある\n\n## やることリスト\n\n1. 公式チュートリアルやる\n2. 認証なし定数を返すだけのGETとPOSTAPIとか試しにかく\n3. Gormを使ってDBから値を引き出して返すようにする\n4. ↑でCRUDを全て制覇する\n5. APIを認証付きにしてみる→よくあるやり方をキャッチアップする(JWTくらい？)\n6. GoでAPIテストを書く→綺麗な書き方も見る。よく使われるライブラリがあればそれを使う\n7. Goで単体テスト書く→綺麗な書き方も見る。よく使われるライブラリがあればそれを使う\n8. 本番運用を想定して、ロギング周りを調べて書く\n9. 外部APIとの通信を想定した処理を書く\n10. ↑と自前の中でException周りの想定したものを書く\n11. キャッシュ周りをかく\n12. RedisなどのNoSQLとの連携を書く\n13. Goのlinterについて調べてカスタマイズする\n\n\n# Goでの落とし穴についてのリンク集\n\nhttps://future-architect.github.io/articles/20190713/\n\nhttps://medium.com/eureka-engineering/golang-%E3%81%AE-const-%E3%81%A8-var-%E3%81%AE%E3%82%B3%E3%83%B3%E3%83%91%E3%82%A4%E3%83%AB%E6%99%82%E8%A7%A3%E9%87%88-b313a11ce2c3\n\n\nhttps://blog.golang.org/defer-panic-and-recover\n→defer statementについての詳細\n\n# ディレクトリ構成について\n\nhttps://github.com/golang-standards/project-layout\n\nhttps://github.com/golang-standards/project-layout/pull/88",
+      "body_updated_at": "2021-01-24"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-01-24",
+      "body_markdown": "# Goを触ってみた時の感想\n\n1. Go で「()」は書かない→PHPとかなり異なるw。ifとかも書かないので、書き味注意\n2. constの使い方気をつけないとPHPと異なるのでコンパイルエラーになるよ\n3. タイプヒンティングは後ろ付。\n4. deferによる関数の実行を遅らせるというパターンの使い所がわからん。(PHPでは使いにくい概念かも)\n\n\n### 補足\n\nhttps://www.php.net/manual/ja/swoole-server.defer.php\n一応PHPもdeferはあるらしいw\n",
+      "body_updated_at": "2021-01-24"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-01-24",
+      "body_markdown": "# 変数の影響範囲\n\n```\n\n```\n\n# Switchの厳密性検証\n\n```go:switch.go\npackage main\n\nimport (\n\t\"fmt\"\n)\n\nfunc main() {\n\tfmt.Print(\"Go runs on \")\n\tswitch os := 1; os {\n\tcase \"1\":\n\t\tfmt.Println(\"OS X.\")\n\tcase 1:\n\t\tfmt.Println(\"Linux.\")\n\tdefault:\n\t\t// freebsd, openbsd,\n\t\t// plan9, windows...\n\t\tfmt.Printf(\"%s.\\n\", os)\n\t}\n}\n\n```\n\nこれだと、最初の次のエラーが出る。\n厳密でとても良い。\n\n```\n./prog.go:10:2: cannot use \"1\" (type untyped string) as type int\n```\n\n# 長くなりがちなif-elseを端的に表現\n\n```go: switch-with-no-condition.go\npackage main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\tt := time.Now()\n\tswitch {\n\tcase t.Hour() < 12:\n\t\tfmt.Println(\"Good morning!\")\n\tcase t.Hour() < 17:\n\t\tfmt.Println(\"Good afternoon.\")\n\tdefault:\n\t\tfmt.Println(\"Good evening.\")\n\t}\n}\n\n```",
+      "body_updated_at": "2021-01-24"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-01-24",
+      "body_markdown": "# defer \n\ndeferの関数は、呼び出しもとmainの実行が終わるまで遅延させられる。\n\n```\npackage main\n\nimport \"fmt\"\n\nfunc main() {\n\tdefer fmt.Println(\"world\")\n\n\tfmt.Println(\"hello\")\n}\n```\n\n# pointer\n\n```\npackage main\n\nimport \"fmt\"\n\nfunc main() {\n\ti, j := 42, 2701\n\n\tp := &i         // point to i\n\tfmt.Println(*p) // read i through the pointer\n\t*p = 21         // set i through the pointer\n\tfmt.Println(i)  // see the new value of i\n\n\tp = &j         // point to j\n\t*p = *p / 37   // divide j through the pointer\n\tfmt.Println(j) // see the new value of j\n}\n```",
+      "body_updated_at": "2021-01-24",
+      "children": [
+        {
+          "author": "nnabeyang",
+          "created_at": "2021-02-14",
+          "body_markdown": "`defer`の一番、ありふれた利用方法はリソースの開放ですね。ファイルの場合はこんな感じです。channelでも使うので、よく使うと思います。\n```go\nfunc main() {\n  fp, err := os.Open(os.Args[1])\n  if err != nil {\n        log.Fatal(err)\n  }\n  defer fp.Close()\n  buf, _ := ioutil.ReadAll(fp)\n  fmt.Println(string(buf))\n}\n```"
+        },
+        {
+          "author": "ohkisuguru",
+          "created_at": "2021-02-14",
+          "body_markdown": "ありがとうございます！！！"
+        }
+      ]
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-01-24",
+      "body_markdown": "# 使えそうなライブラリ\n\nhttps://qiita.com/shunsukeaihara/items/ba6472910db885f436a0\n↑参考\n\n## gojson\n\n- https://github.com/ChimeraCoder/gojson\n\n* jsonのデータを渡すとそれに対応するstructを生成\n* JSON APIを利用するときに楽ができる\n* 既存APIのリプレイスをGoでやる時に役立つ\n* 既存APIのJSONの内容を整理しておくべし\n\n## goquery\n\n- https://github.com/PuerkitoBio/goquery\n\n* JQueryっぽくhtmlをパースしたり検索したりして楽ができる\n* 自前でhtmlのパースを書かないようにするために役立つ\n\n## goreq\n\n- https://github.com/franela/goreq\n\n`net/http`パッケージ。\n\n* httpリクエストを飛ばすのは結構面倒\n* いろんな書き方があったりしてヘッダつけるときどれ使うのか調べるのを楽にする\n* 毎回調べたりするのを楽するときに使うラッパ\n* pythonのrequestsが該当しそう\n\n使い方は公式のREADME見れば一発で分かる。\n\n- https://github.com/franela/goreq/blob/master/README.md\n\n## monkey\n\n- https://github.com/bouk/monkey\n\n* 関数ポインタ書き換えてMonkey Patchingしてくれる\n* LL言語でのテストコードに慣れてると気軽にMonkey Patchingする人になっている\n\n### 注意点\n\n* 無理やり関数ポインタ書き換えるのでセキュアなOSだと動かない\n* インライン化されてるとうまく動作しないため、`-gcflags -l-`が必要だったりする\n* スレッドセーフでもないので気をつけろ。\n\n- 中でやってること\n  - http://postd.cc/monkey-patching-in-go/\n\n### 使い方\n\n* 関数置き換え(monkey.Patch)と置き換えたものを戻す(monkey.Unpatch)で関数を置き換える。\n* 置き換え元と置き換え先の関数のインターフェイスを揃えておく必要がある(無いと当然panicする)\n\n#### 特定のインスタンスに生えている関数を置き換える場合\n\n`monkey.InstanceMethod`、`monkey.UnpatchInstanceMethod`を利用\n\n## render\n\n- https://github.com/unrolled/render\n\n* httpレスポンスを楽に返すことが出来る\n* JSONのレスポンス返すのにいちいちNewEncoderとか書いてられない\n* jsonとかBinaryとか返すのが楽になる\n\n## validator\n\n- https://github.com/go-validator/validator\n\n* structのアノテーションを元に、各要素のヴァリデーションするライブラリ\n\n###  使い方\n\n数値型と文字列型で、よくあるヴァリデーションがアノテーションで書けて楽。\n\n```go:\ntype NewUserRequest struct {\n    Username string `validate:\"min=3,max=40,regexp=^[a-zA-Z]$\"`\n    Name string     `validate:\"nonzero\"`\n    Age int         `validate:\"min=21\"`\n    Password string `validate:\"min=8\"`\n}\n\nnur := NewUserRequest{Username: \"something\", Age: 20}\nif valid, errs := validator.Validate(nur); !valid {\n    // values not valid, deal with errors here\n}\n```\n\n↑よりも新しいらしい↓\n\n- https://github.com/go-playground/validator\n\n## interpose\n\n- https://github.com/carbocation/interpose\n\n* net/http向けの便利なmiddleware\n* 既存のwafのmiddlewareをnet/httpで使えるようにするadaptor\n* AWSでFargateの手前に何か噛ませている場合は、当たり前だが、wafのように使うことはできないので注意\n\n## goxc\n\n- https://github.com/laher/goxc\n\nクロスコンパイルが楽になるやつ\n\n## channels\n\n- https://github.com/eapache/channels\n\n* channelのラッパー集\n* バッファーサイズが無限の奴とか、バッファ・サイズ超えると古いやつから勝手に消えてくれる奴とかが実装されている\n\n\n## cron\n\n- https://github.com/robfig/cron\n- https://godoc.org/github.com/robfig/cron\n\n* cron形式の指定時間に、gorutineを動かしてくれる\n* cron形式で書けるので楽。普通のcronと違って秒単位まで指定できる。\n\n## Godep\n\n- https://github.com/tools/godep\n\n* 普通に`go get`するとmasterの最新のコミットを取ってくる\n* 後方互換性がない変更があると死ぬし、全体で同じ物を共有しているのでメンテしてないコードが死んだりする\n* プロジェクトの毎にライブラリを管理して、Godeps.jsonにcommit idを記録してくれる。\n* Godep経由でbuildやtestを叩くとGOPATHを書き換えて動く。Godeps.jsonから落としなおしてくれるとかはしてくれないのでそこはいけてない。\n\n## fresh\n\n- https://github.com/pilu/fresh\n\nプロジェクトのディレクトリを監視して、自動でコンパイルして再起動してくれる。godep使ってる場合はこんな感じのMakefile書いとくと良いかも。\n\n```\nGODEP_PATH := $(shell godep path)\nfresh:\n\tGOPATH=$(GODEP_PATH):$(GOPATH) fresh\n```\n\nプロジェクトのディレクトリにrunner.confというファイルを置いて設定を書くことも出来る。\n\n\n## gobot\n\n- https://github.com/hybridgroup/gobot\n\narduinoとかRaspberry PiとかEdisonとかその他いろいろなロボットとか基盤をgolangから楽に使えるラッパーライブラリ。\n\n## gatt\n\n- https://github.com/paypal/gatt\n\nBLEのgattプロファイルを楽に扱える奴。"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-01-24",
+      "body_markdown": "# GoでRESTAPIを作成する時のライブラリ\n\n\nhttps://github.com/go-resty/resty\n\n# Awesome Go\n\n良いライブラリを載せているらしい。\nAwesome Vim的なのりか。\n\nQiitaにも記事がある\n\nhttps://qiita.com/hatai/items/f31914f37dc6c53b2bce\n\n↓本家\nhttps://github.com/avelino/awesome-go\n\n## 参考になりそうなやつ\n\nhttps://qiita.com/tashxii/items/52cfd2a36eadc7b225c0",
+      "body_updated_at": "2021-01-24"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-01-24",
+      "body_markdown": "ロギングで使われてるやつ参考\n\nhttps://github.com/uber-go/zap\n"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-01-24",
+      "body_markdown": "# 実装してみたAPI\n\ngorilla/muxを利用\n\nhttps://github.com/SuguruOoki/go-test-api\n\n\n## その他やってみたい参考\n\nhttps://qiita.com/__init__/items/21b2604db54867f8c543\n\n",
+      "body_updated_at": "2021-01-24"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-01-24",
+      "body_markdown": "# アーキテクチャ周り参考\n\n\nhttps://qiita.com/gold-kou/items/99507d33b8f8ddd96e3a\n\nhttps://qiita.com/__init__/items/21b2604db54867f8c543",
+      "body_updated_at": "2021-01-24"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-10-11",
+      "body_markdown": "https://techbowl.notion.site/Go-2c2119da8dd14b0ba1b9d6b13f5839cc\n\nひとまず作ったのでクローズ。",
+      "body_updated_at": "2021-10-11"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Laravel 9.0 新機能 キャッチアップ",
+  "closed": true,
+  "archived": false,
+  "created_at": "2021-11-16",
+  "comments": [
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-11-16",
+      "body_markdown": "## 概要\n\n1. PHP 8.0 が最低限必要\n  1. Symfony6系を利用している\n2. 次のLTSとなる\n\n\n|version|release date|\n|:---:|:---|\n|Laravel 9.0|2022年1月（January 2022）|\n|Laravel 10.0|2023年1月（January 2023）|\n|Laravel 11.0|2024年1月（January 2024）|\n",
+      "body_updated_at": "2021-11-16"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-11-16",
+      "body_markdown": "## 新機能\n\n### Anonymous Migtration\n\nそもそもMigration自体にそれぞれ名前をつける必要があるんだっけ？という疑問から生まれた機能。\n\n[該当Issueはこちら](https://github.com/laravel/framework/issues/5899)で参考の書き方は次のとおり。\n\n```php\n<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\nreturn new class extends Migration {\n    /**\n     * Run the migrations.\n     *\n     * @return void\n     */\n    public function up()\n    {\n        Schema::table('people', function (Blueprint $table)\n        {\n            $table->string('first_name')->nullable();\n        });\n    }\n};\n```\n\n### New Query Builder Interface\n\nクエリビルダインターフェースが提供されるようになる。これにより補完周りがかなり便利に。\n[こちら](https://github.com/laravel/framework/pull/37956) のプルリクエストにもあるように、補完が効いているときに、「Query\\Builder」なのか「Eloquent\\Builder」なのか「Eloquent\\Relation」なのかによって補完が間違っているせいで一度エラーが出たなんて経験がある程度補完を使ったことがある人なら誰しもあるはず。そのエラーが出なくなるらしい。\n\n\n```PHP\nreturn Model::query()\n\t->whereNotExists(function($query) {\n\t\t// $query is a Query\\Builder\n\t})\n\t->whereHas('relation', function($query) {\n\t\t// $query is an Eloquent\\Builder\n\t})\n\t->with('relation', function($query) {\n\t\t// $query is an Eloquent\\Relation\n\t});\n```\n\n### PHP 8 String Functions\n\n\\Illuminate\\Support\\Strクラスの内部でのstr_contains() 、 str_starts_with() 、およびstr_ends_with()のphpの標準関数の利用が始まる。今までphpの標準関数に文字列の中に特定nの文字が含まれるのかなどといった関数がなかったため、Laravelでは、独自のラッパーメソッドを実装していた。今回でその独自実装でなくなり、標準関数の利用が始まる\n\nプルリクエストは [こちら](https://github.com/laravel/framework/pull/38011)\n\n```\nSince PHP 8 will be the minimum, Tom Schlick submitted a PR to move to using str_contains(), str_starts_with() and str_ends_with() functions internally in the \\Illuminate\\Support\\Str class.\n```\n\n### From SwiftMailer to Symfony Mailer\n\nプルリクエストは[こちら](https://github.com/laravel/framework/pull/38481)\n\nSymfonyがSwiftMailerを非推奨としたため、Laravel9で、すべてのメールトランスポートにSymfonyMailerを使用するように変更された\n\n```\nSymfony deprecated SwiftMailer and Laravel 9 makes the change to use Symfony Mailer for all the mail transports. This does open up a few breaking changes and you can review the PR for all the details. The Laravel 9 upgrade guide will include instructions once it's officially released.\n```\n\n## 参考\n\nhttps://laravel-news.com/laravel-anonymous-migrations\nhttps://www.pnkts.net/2021/07/09/laravel-9-release-date\nhttps://laravel-news.com/laravel-9",
+      "body_updated_at": "2021-11-16"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-11-16",
+      "body_markdown": "## LTSにおけるアップデート(6.x -> 9.x)について\n\n### Laravel8での変更が鬼門となりそう\n\n1. モデルファクトリが8からクラスベースの書き方に変更があった。しばらくは一旦ヘルパーで捌けるとはいえ、長期的なことを考えると、書き換えておいた方が良さそう\n\n\n### 予定されている8.x->9.xのアップグレードガイド\n\nhttps://laravel.com/docs/master/upgrade#upgrade-9.0\n\n\n![2021-11^16現在におけるスクショ](https://storage.googleapis.com/zenn-user-upload/95f20d198882-20211116.png)\n",
+      "body_updated_at": "2021-11-16"
+    }
+  ]
+}

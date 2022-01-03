@@ -1,0 +1,20 @@
+{
+  "title": "React.jsで複数選択できるようにする",
+  "closed": true,
+  "archived": false,
+  "created_at": "2021-12-16",
+  "comments": [
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-12-16",
+      "body_markdown": "# 前提\n\nselectタグなどは使いたいが、デザインを細かく触りたいので、一旦考えない。\n\n## 実装事項\n\n1. 選択する候補となる値を取得して保存しておく\n2. 選択したことをどこかに保存しておく。\n2-1-1. 選択した要素を保存するタイミングをいつにするか→2-1-3\n2-1-2. 複数選択のドロップダウンを閉じた時\n2-1-3. 複数選択のドロップダウンを選択した時\n3. 複数選択のドロップダウンを閉じるタイミング\n3-1. 選択したい要素をクリックした時にしてしまうと、操作的にちょっと面倒\n3-2. ドロップダウンの範囲外をクリックした時とする\n4. 選択している要素を強調表示するようにロジック or CSSを当てるようにする\n4-1. 選択している要素を保存してあることを前提にリストのViewを構築する際に、フラグを立てていれる。\n4-2. 選択する候補の配列によるmapで構築していくので、それを選択する\n5. Propagationのの影響範囲を絞る\n\n## 注意事項\n\n1. アンマウントの際のメモリリーク\n",
+      "body_updated_at": "2021-12-16"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-12-16",
+      "body_markdown": "# 参考\n\n## JavaScript\n\nhttp://blog.livedoor.jp/morituri/archives/54013170.html\n\n## React.js\n\nhttps://katatumuri.xyz/react/357/react-modal-function-component/#7_%E3%83%A2%E3%83%BC%E3%83%80%E3%83%AB%E5%A4%96%E3%82%92%E6%8A%BC%E3%81%97%E3%81%A6%E3%82%82%E9%96%89%E3%81%98%E3%82%8B%E8%A8%AD%E5%AE%9A12\n\nhttps://zenn.dev/mkt_engr/articles/12209df0aac71a",
+      "body_updated_at": "2021-12-16"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Laravel Admin",
+  "closed": true,
+  "archived": false,
+  "created_at": "2020-11-22",
+  "comments": [
+    {
+      "author": "ohkisuguru",
+      "created_at": "2020-11-23",
+      "body_markdown": "# 公式\n\nhttps://laravel-admin.org/docs/\n\nhttps://github.com/z-song/laravel-admin\nひとまず最初はここを読む\n\n\n## version\n\n```json\n        \"laravel/framework\": \"^7.0\",\n        \"encore/laravel-admin\": \"1.8.1\",\n```",
+      "body_updated_at": "2021-02-15"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2020-11-23",
+      "body_markdown": "# 管理画面ムードボード\n\nhttps://pin.it/2kg7r6T"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2020-11-23",
+      "body_markdown": "# resource配下にViewをおくことについて\n\n## 結論\n\nやめるべき\n\n### 理由\n\nおそらくresource配下のViewについてはカスタマイズを行う目的でおくことが多いかもしれないが、バージョンアップする際に結構Viewの変更が入っていることが多く、バージョンアップで簡単に大幅な変更が入る。\nバージョンアップのたびにViewを結構修正する必要があることからやめた方が良い\nもしViewをカスタマイズしたいのであれば、AdminControllerなどで、文字やツールなどを最低限変更する手段はあるので、できるだけそちらを使うか、別の手段を持って、Viewのカスタマイズを行うべき\n\nやるにしてもできるだけ、ディレクトリを絞るとか考える方が修正する量を減らすことができるので、脳死でResourceに全てのViewをコピーすると辛い。\n\n## 参考\n\nhttps://tac-blog.tech/index.php/2019/09/23/laravel-admin-resource/\n\nhttps://qiita.com/n-sawada-12345/items/91cebdc468aaa22ea6a3\n\nhttp://dokuwiki.fl8.jp/11_php/02_framework/01_laravel/22_view_custom",
+      "body_updated_at": "2020-11-23"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2020-11-23",
+      "body_markdown": "# Formの挙動について\n\n1. 何かの値をformのカラム などを並べた時点で個別で取得することはできない\n2. ある1カラムの値を別のカラムに対して詰めたいなどといった挙動は$form->savingや$form->savedなどを使ってそこで値を取得して詰め直すといった作業が必要\n",
+      "body_updated_at": "2020-11-23"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-15",
+      "body_markdown": "## 後から値を上書きしたい場合\n\n\nhttps://github.com/z-song/laravel-admin/issues/2354\n\n\n```php\n$form->saving(function ($form) {\n    $form->relationship['relationship_property'] = 'overwrite_text';\n}\n```\n\nとやってしまいがちだが、これだと上書きできないことも多い。\n\n```shell\nIndirect modification of overloaded property Encore\\Admin\\Form::$address has no effect\n```\n\nこういうエラーが出るため。値によっては出ないこともあるが、不安定になりやすいため基本的には次の書き方が推奨される\n\n```php\n$form->saving(function ($form) {\n    $form->input('address.cep', preg_replace( '#[^0-9]#', '', $form->address['cep']));\n});\n```",
+      "body_updated_at": "2021-02-15"
+    }
+  ]
+}

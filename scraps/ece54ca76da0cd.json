@@ -1,0 +1,20 @@
+{
+  "title": "Next.js, Reduxなど",
+  "closed": true,
+  "archived": false,
+  "created_at": "2021-11-24",
+  "comments": [
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-11-24",
+      "body_markdown": "## ひとまず疑問に思ったことリスト\n\n* 独自処理かどうかの判断\n* ライフサイクル\n* Hookの種類\n* TypeScriptの型を柔軟に設定した場合の挙動\n* React.js, Next.js, Reduxにおけるエラーハンドリング\n* getInitialProps\n* saga についてよく知らん",
+      "body_updated_at": "2021-11-24"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-11-24",
+      "body_markdown": "https://zenn.dev/nus3/articles/c2d86097029c12285680\n\nhttps://zenn.dev/takepepe/articles/state-manegement-in-nextjs-2020\nhttps://book.yyts.org/reference/values-types-variables/literal-types",
+      "body_updated_at": "2021-11-24"
+    }
+  ]
+}

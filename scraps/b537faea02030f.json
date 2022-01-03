@@ -1,0 +1,14 @@
+{
+  "title": "React.js デザインパターン",
+  "closed": false,
+  "archived": false,
+  "created_at": "2021-12-24",
+  "comments": [
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-12-24",
+      "body_markdown": "## まとめ\n\n## 参考\n\nhttps://www.uxpin.com/studio/jp/blog-jp/%E7%9F%A5%E3%81%A3%E3%81%A6%E3%81%8A%E3%81%8D%E3%81%9F%E3%81%84react%E3%81%AE%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3/\n\nhttps://www.uxpin.com/studio/blog/great-artists-reuse-reusable-patterns-product-design/\n\nhttps://www.uxpin.com/studio/blog/react-design-patterns/",
+      "body_updated_at": "2021-12-24"
+    }
+  ]
+}

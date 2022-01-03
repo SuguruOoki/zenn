@@ -1,0 +1,18 @@
+{
+  "title": "ElasticSearch調査",
+  "closed": true,
+  "archived": false,
+  "created_at": "2021-12-12",
+  "comments": [
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-12-12",
+      "body_markdown": "## M1Macでちょっと古めのElasticSearchを起動したい\n\n\nhttps://www.fixes.pub/program/91282.html\n"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-12-26",
+      "body_markdown": "結局落ち着いたのは、 7.8.0 からあるElasticSearchのOSSバージョンを利用すること。\nKibanaについても同様のバージョンを利用することとした。"
+    }
+  ]
+}

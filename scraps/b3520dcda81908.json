@@ -1,0 +1,100 @@
+{
+  "title": "Laravel Notification",
+  "closed": true,
+  "archived": false,
+  "created_at": "2021-02-04",
+  "comments": [
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-04",
+      "body_markdown": "# 参考\n\nhttps://pgmemo.tokyo/data/archives/1800.html"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-04",
+      "body_markdown": "https://qiita.com/ikasama/items/de7c5aa8c6056b79adf3"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-04",
+      "body_markdown": "https://nextat.co.jp/staff/archives/246"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-04",
+      "body_markdown": "https://helog.jp/laravel/notification-text-mail/"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-04",
+      "body_markdown": "https://blog.capilano-fw.com/?p=5404"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-04",
+      "body_markdown": "https://qiita.com/hamakou108/items/48e24a895d224aa91603"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-04",
+      "body_markdown": "https://tsyama.hatenablog.com/entry/laravel-slack-notification"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-04",
+      "body_markdown": "https://qiita.com/hisash/items/44db12c58d5683db25dd"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-04",
+      "body_markdown": "https://qiita.com/ytake/items/fbb1b97cb378ac998b1f"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-04",
+      "body_markdown": "https://qiita.com/mpyw/items/9d5874166add98d34d58\nさすがmpywさんだ・・・"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-04",
+      "body_markdown": "# 概要\n\n拡張した方が良さそう\n\n1. 保存したいNotificationについては拡張したDatabaseのクラスをviaメソッドに追加\n2. 1.について保存したい項目に合わせてtoArrayメソッドも記述しておく(場合による)\n3. OrderUUIDはいるだろうな。。。\n\n"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-04",
+      "body_markdown": "# UUIDについて\n\nhttps://spatie.be/docs/laravel-permission/v3/advanced-usage/uuid\n\nhttps://stackoverflow.com/questions/48818099/in-laravel-5-6-there-are-new-uuid-methods-how-do-i-use-them\n\nhttps://itnext.io/laravel-the-mysterious-ordered-uuid-29e7500b4f8\n\nhttps://github.com/webpatser/laravel-uuid",
+      "body_updated_at": "2021-02-04"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-04",
+      "body_markdown": "特定のユーザーにのみ運営からの通知を送りたい場合を考慮しようとするとどうなるんだ・・・？"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-04",
+      "body_markdown": "何かイベントがあったときに通知を送る系は、プロセスが多くなりすぎなければ、\nオブザーバーで監視させて、値が入ったときに通知をDatabaseとメールで送るにした方が良さそう。\nただ、WEBサーバーのリソースを結構使うので、その辺りの設計をちゃんとやらんといかん。"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-04",
+      "body_markdown": "https://www.ritolab.com/entry/35\nリスナー"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-04",
+      "body_markdown": "https://github.com/laravel/framework/issues/11777#issuecomment-170384117"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-04",
+      "body_markdown": "リスナー、サブスクライバー、オブザーバーの使い分け\nhttps://qiita.com/nunulk/items/0bd834f5ce5ff2479cae\n\n1. モデルに紐づけた方が良いもの→オブザーバー\n2. イベント単体に紐づけた方が良いもの→リスナー\n3. イベントをグループとして捉えて管理して、紐づけた方が良いもの→サブスクライバー\n\nと理解した。\n",
+      "body_updated_at": "2021-02-04"
+    },
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-02-04",
+      "body_markdown": "https://cpoint-lab.co.jp/article/201910/12014/"
+    }
+  ]
+}

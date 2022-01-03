@@ -1,0 +1,14 @@
+{
+  "title": "M1のkubernetesで詰まったところ調査",
+  "closed": true,
+  "archived": false,
+  "created_at": "2021-06-12",
+  "comments": [
+    {
+      "author": "ohkisuguru",
+      "created_at": "2021-06-12",
+      "body_markdown": "# MySQLで落ちる\n\nImagePullBackOffとなって落ちる。エラーの内容をpodの詳細を取得してみてみると・・・。\n\n```shell\nFailed to pull image \"mysql:5.7\": rpc error: code = NotFound desc = failed to pull and unpack image \"docker.io/library/mysql:5.7\": no match for platform in manifest: not found\n```\n\nhttps://hub.docker.com/_/mysql\n\nMySQLの指定の仕方をamb64側のImageでid指定することで解決。\ndocker-compose や Dockerでは、platformのオプションを明示的に指定してあげることによって名前解決をするようだが、kubernetesにおいてそのようなオプションが見当たらなかった・・・。\n調査不足である可能性はあるが、ひとまずIDを指定して乗り切ることに。\n\n## 例\n\n```deployment.yaml\n image: mysql@sha256:92ad1d7e3f8eb7e67d35bf251912fb7cd12676a601dc90b6beb1aece7c1f5073\n # image: mysql:5.7\n``` \n\nコメントアウトした箇所をコメントアウト無しのように修正してみたところビルドが通る。",
+      "body_updated_at": "2021-06-12"
+    }
+  ]
+}
