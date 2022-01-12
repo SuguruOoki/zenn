@@ -1,0 +1,26 @@
+{
+  "name": "zenn",
+  "version": "1.0.0",
+  "description": "* [📘 How to use](https://zenn.dev/zenn/articles/zenn-cli-guide)",
+  "main": "index.js",
+  "scripts": {
+    "preview": "npx zenn preview --port 58000",
+    "new:article": "npx zenn new:article",
+    "new:book": "npx zenn new:book",
+    "update:zenn": "npm install zenn-cli@latest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SuguruOoki/zenn.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/SuguruOoki/zenn/issues"
+  },
+  "homepage": "https://github.com/SuguruOoki/zenn#readme",
+  "dependencies": {
+    "zenn-cli": "^0.1.101"
+  }
+}
