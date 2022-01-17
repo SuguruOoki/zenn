@@ -1,8 +1,8 @@
 ---
-title: "TechTrain技術スタック紹介"
+title: "TechTrain技術スタック紹介と相棒やってくんない？"
 emoji: "🎃"
 type: "tech" # tech: 技術記事 / idea: アイデア
-topics: ["php", "laravel", "react", "javascript", "typescript"]
+topics: ["php", "laravel", "react", "typescript", "vue"]
 published: false
 ---
 
@@ -28,19 +28,25 @@ TechTrainで一人エンジニアをしているスーです。
 
 U30をメインターゲットとした、エンジニアとしての「実力を一段上に」なってもらうためのエンジニアコミュニティとして、TechTrainというサービスを開発しています。
 
-[TechTrain](https://techbowl.co.jp/techtrain)
+✖️ 教材をやっていれば一流のエンジニアに！ -> それだけではなれないので、ちょっと待て。
+✖️ WordPressやってればメガベンチャー入れるんですよね！？ -> それだけだと無理、ちょっと待て。
 
+をやるサービスだと思ってもらえれば、とてもざっくり理解としては良いかもしれません。
+このように思っている方がいましたら、Meetyにて話しましょうw
+
+https://techbowl.co.jp/techtrain
 
 # TechTrainの技術スタックの全体像
 
-![](/images/1022eb1c59a2c0/techtrain-tech-stack.png)
+![](/images/techtrain-technical-stack/techtrain-tech-stack.png)
+
 
 # フロントエンド
 
 `Next.js with TypeScript` を使用しています。
 採用理由については別の記事で詳しくお話しします。
 
-現在フロントエンドを担当しているエンジニア2人の内、キャッチアップ期間を設けたり、質問をしやすくするための施策などおこなっています。
+現在フロントエンドを担当しているエンジニア2人いますが、入社時にはキャッチアップ期間を設けたり、質問をしやすくするための施策などおこなっています。
 
 以前使っていたのが `Nuxt.js with TypeScript` であることもあり、現状(2022/01現在)はリプレイス進行中です。
 これからは、`React.js`, `Next.js` をメインで使っていく予定です。
@@ -59,7 +65,7 @@ U30をメインターゲットとした、エンジニアとしての「実力�
 GitHub Actionsを使用しています。
 テストカバーが甘いところも多々あるため、徐々にテストを埋めていっています。
 
-![](/images/1022eb1c59a2c0/ci.png)
+![](/images/techtrain-technical-stack/ci.png)
 
 1. テストが落ちた場合には↑のように警告
 2. バージョンを平行でテストできる
@@ -81,7 +87,7 @@ developにマージされると自動的にStagingにデプロイするための
 
 プロダクションリリース時には、次のようなPRが毎朝自動作成され、マージ後にバージョンTagをつけることで、自動でリリースが実行されるようになっています。
 
-![](/images/1022eb1c59a2c0/release-main-pr.png)
+![](/images/techtrain-technical-stack/release-main-pr.png)
 
 # 監視
 
@@ -110,7 +116,7 @@ GitHubを使用しています。
 現状公開している画面のデザイン中だった時のFigmaは次のようなイメージです。
 このFigmaに対して、フロントエンドエンジニアもコメントしていきつつ、話し合って、実装を固めていきます。
 
-![](/images/1022eb1c59a2c0/figma-design.png)
+![](/images/techtrain-technical-stack/figma-design.png)
 
 ## タスク管理
 
@@ -121,6 +127,23 @@ NotionのボードとGitHubのIssueを使用しています。
 
 稼働日は必要時にSlackのdevelopチャンネルでハドルミーティングを行っています。
 ミーティングではZoomを使用しています。
+
+## 実際に入ったら何をしてもらいたいと考えているのか
+
+この項目は手伝ってやっても良いよ！や入社考えても良いよ！と思ってる方向けに少し書いていきます。
+いやそこまでは考えてないという方は、 #まとめ を読んでいただければなと思います。
+
+### 共通
+
+1. どうやったらエンジニアが実戦で戦えるレベルになるのか仕組みを考える
+2.
+
+### フロントエンド
+
+
+### バックエンド
+
+
 
 # まとめ
 
