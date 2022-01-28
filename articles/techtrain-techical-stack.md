@@ -266,8 +266,8 @@ TechTrain(運営会社: 株式会社TechBowl)では一人一人の良いもの�
 
 募集中です！
 
-[[募集要項]フロントエンドエンジニア(テックリード)](https://www.notion.so/techbowl/f7b7e112dee0408b9fd6c1117dfa0599)
-[[募集要項]バックエンドエンジニア(テックリード)](https://www.notion.so/techbowl/2609680bf7dc4ceea3b094d744fdcd53)
+[[募集要項]フロントエンドエンジニア(テックリード)](https://techbowl.notion.site/f7b7e112dee0408b9fd6c1117dfa0599)
+[[募集要項]バックエンドエンジニア(テックリード)](https://techbowl.notion.site/2609680bf7dc4ceea3b094d744fdcd53)
 
 気になる方はぜひMeetyで僕と話してもらえると嬉しいです！（雑談でも可能ですw）
 
