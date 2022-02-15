@@ -1,3 +1,11 @@
+---
+title: "TechTrain技術スタック紹介と作り手としての市場に思うこと"
+emoji: "🎃"
+type: "tech" # tech: 技術記事 / idea: アイデア
+topics: ["php", "laravel", "react", "typescript", "vue"]
+published: true
+---
+
 ## 移行のお知らせ
 
 こちらの記事を読みにきていただき、ありがとうございます！
