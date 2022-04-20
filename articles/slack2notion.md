@@ -8,9 +8,11 @@ published: true
 
 # 概要
 
+https://peer-quest.connpass.com/event/241196/
+
 https://docs.google.com/presentation/d/1jQAVqMSoIRhWCdbuXKOb62Od5qH1tEaElOYKt_RsCR0/edit?usp=sharing
 
-こちらで話したことについてあんまり詳細についてだせていなかったなと思いましたので、解説します。
+上記イベント、スライドで話したことについてあんまり詳細についてだせていなかったなと思いましたので、解説します。
 
 ## 作成したもののDemo
 
