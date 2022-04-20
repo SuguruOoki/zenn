@@ -3,7 +3,7 @@ title: "Slack->Notionのサービスを作成してみた"
 emoji: "🎃"
 type: "tech" # tech: 技術記事 / idea: アイデア
 topics: ["php", "laravel"]
-published: false
+published: true
 ---
 
 # 概要
@@ -131,5 +131,6 @@ https://docs.google.com/presentation/d/1jQAVqMSoIRhWCdbuXKOb62Od5qH1tEaElOYKt_Rs
 ```
 
 response_urlに対してPOSTを送ると結果がうまくいったかどうかのメッセを送ることができます！
+↓こちらのようになります！
 
 ![slack-interactive-componentsの元となるメッセージ](/images/slack2notion/message2.png)
