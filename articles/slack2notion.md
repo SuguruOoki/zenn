@@ -25,7 +25,7 @@ https://docs.google.com/presentation/d/1jQAVqMSoIRhWCdbuXKOb62Od5qH1tEaElOYKt_Rs
 
 ![slack-interactive-componentsの設定画面](/images/slack2notion/slack-interactive-components.png)
 
-![slack-interactive-componentsの詳細の設定画面](slack-interactive-components-in-detail-setting.png)
+![slack-interactive-componentsの詳細の設定画面](/images/slack2notion/slack-interactive-components-in-detail-setting.png)
 
 ![slack-interactive-componentsの導入後の画面の変更点](/images/slack2notion/slack-interactive-components-in-workspace.png)
 
