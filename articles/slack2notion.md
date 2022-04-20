@@ -1,0 +1,135 @@
+---
+title: "Slack->Notionのサービスを作成してみた"
+emoji: "🎃"
+type: "tech" # tech: 技術記事 / idea: アイデア
+topics: ["php", "laravel"]
+published: false
+---
+
+# 概要
+
+https://docs.google.com/presentation/d/1jQAVqMSoIRhWCdbuXKOb62Od5qH1tEaElOYKt_RsCR0/edit?usp=sharing
+
+こちらで話したことについてあんまり詳細についてだせていなかったなと思いましたので、解説します。
+
+## 作成したもののDemo
+
+![demo](/images/slack2notion/slack2notion.gif)
+
+# SlackのInteractiveComponentsの話
+
+一体何をするものなのかというと、メッセージに対してショートカットとなるものを追加してすぐ操作を実行できるようにするものです！
+
+設定は次のようにできます！
+
+
+![slack-interactive-componentsの設定画面](/images/slack2notion/slack-interactive-components.png)
+
+![slack-interactive-componentsの詳細の設定画面](slack-interactive-components-in-detail-setting.png)
+
+![slack-interactive-componentsの導入後の画面の変更点](/images/slack2notion/slack-interactive-components-in-workspace.png)
+
+### APIにPOSTされてくる内容について
+
+サンプルとしては次のようなものが送られてきます。
+
+![slack-interactive-componentsの元となるメッセージ](/images/slack2notion/message.png)
+
+```
+{
+	"team": {
+		"id": "Tから始まるワークスペースのID",
+		"domain": "domainの設定が入ってくる"
+	},
+	"type": "message_action",
+	"user": {
+		"id": "UからはじまるユーザーのID",
+		"name": "ohki_suguru",
+		"team_id": "Tから始まるワークスペースのID",
+		"username": "ohki_suguru"
+	},
+	"token": "tokenが入ります",
+	"channel": {
+		"id": "Cから始まるチャンネルID",
+		"name": "times-ohki"
+	},
+	"message": {
+		"ts": "1650451183.630089",
+		"text": "Notion General Managerさん！！！（ガクブルガクブル）",
+		"type": "message",
+		"user": "UからはじまるユーザーのID",
+		"files": [
+			{
+				"id": "F03C66ARCP5",
+				"mode": "hosted",
+				"name": "スクリーンショット 2022-04-20 19.36.14.png",
+				"size": 14957,
+				"user": "Uから始まるユーザーID",
+				"title": "スクリーンショット 2022-04-20 19.36.14.png",
+				"created": 1650451165,
+				"editable": false,
+				"filetype": "png",
+				"mimetype": "image/png",
+				"thumb_64": "https://files.slack.com/files-tmb/T02DLS9291T-F03C66ARCP5-2c0973562a/____________________________2022-04-20_19.36.14_64.png",
+				"thumb_80": "https://files.slack.com/files-tmb/T02DLS9291T-F03C66ARCP5-2c0973562a/____________________________2022-04-20_19.36.14_80.png",
+				"username": "",
+				"is_public": true,
+				"permalink": "https://techbowl-hq.slack.com/files/U02EDFNLYCQ/F03C66ARCP5/____________________________2022-04-20_19.36.14.png",
+				"thumb_160": "https://files.slack.com/files-tmb/T02DLS9291T-F03C66ARCP5-2c0973562a/____________________________2022-04-20_19.36.14_160.png",
+				"thumb_360": "https://files.slack.com/files-tmb/T02DLS9291T-F03C66ARCP5-2c0973562a/____________________________2022-04-20_19.36.14_360.png",
+				"thumb_480": "https://files.slack.com/files-tmb/T02DLS9291T-F03C66ARCP5-2c0973562a/____________________________2022-04-20_19.36.14_480.png",
+				"timestamp": 1650451165,
+				"is_starred": false,
+				"original_h": 92,
+				"original_w": 572,
+				"thumb_tiny": "AwAHADChGyg/MqnjHOabtX++PyNNooAdtH98fkaNo/vj8jTaKAFwP71GBj71JRQB/9k=",
+				"is_external": false,
+				"pretty_type": "PNG",
+				"thumb_360_h": 58,
+				"thumb_360_w": 360,
+				"thumb_480_h": 77,
+				"thumb_480_w": 480,
+				"url_private": "https://files.slack.com/files-pri/T02DLS9291T-F03C66ARCP5/____________________________2022-04-20_19.36.14.png",
+				"external_type": "",
+				"display_as_bot": false,
+				"has_rich_preview": false,
+				"permalink_public": "https://slack-files.com/T02DLS9291T-F03C66ARCP5-fe91137596",
+				"public_url_shared": false,
+				"media_display_type": "unknown",
+				"url_private_download": "https://files.slack.com/files-pri/T02DLS9291T-F03C66ARCP5/download/____________________________2022-04-20_19.36.14.png"
+			}
+		],
+		"blocks": [
+			{
+				"type": "rich_text",
+				"block_id": "SLEP",
+				"elements": [
+					{
+						"type": "rich_text_section",
+						"elements": [
+							{
+								"text": "Notion General Managerさん！！！（ガクブルガクブル）",
+								"type": "text"
+							}
+						]
+					}
+				]
+			}
+		],
+		"upload": false,
+		"client_msg_id": "c4c704cd-6de9-49b9-bab5-a44aa554aaf7",
+		"display_as_bot": false
+	},
+	"action_ts": "1650453439.118171",
+	"enterprise": null,
+	"message_ts": "1650451183.630089",
+	"trigger_id": "3414357278642.2462893077061.a63cf586f5807cd022be2e7be9d238e2",
+	"callback_id": "add_notion_task",
+	"response_url": "https://hooks.slack.com/app/[チームのID]/3426975843201/adqZATalle4XYMtVYhHiVkGE",
+	"is_enterprise_install": false
+}
+```
+
+response_urlに対してPOSTを送ると結果がうまくいったかどうかのメッセを送ることができます！
+
+![slack-interactive-componentsの元となるメッセージ](/images/slack2notion/message2.png)
