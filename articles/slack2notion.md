@@ -29,7 +29,7 @@ https://docs.google.com/presentation/d/1jQAVqMSoIRhWCdbuXKOb62Od5qH1tEaElOYKt_Rs
 
 ![slack-interactive-componentsの導入後の画面の変更点](/images/slack2notion/slack-interactive-components-in-workspace.png)
 
-### APIにPOSTされてくる内容について
+### Slackから自作したAPIにPOSTされてくる内容について
 
 サンプルとしては次のようなものが送られてきます。
 
