@@ -167,7 +167,7 @@ response_urlに対してPOSTを送ると結果がうまくいったかどうか�
                     ]
                 }
             },
-            "children": [
+            "children": [ // このchildrenというのがデータベースのテーブルにおけるタイトルのページの中身になります！
                 {
                     "object": "block",
                     "type": "heading_2",
@@ -210,3 +210,10 @@ response_urlに対してPOSTを送ると結果がうまくいったかどうか�
 送信先のページは次のようになっています！
 
 ![送信先となるNotionのデータベース](/images/slack2notion/sending-notion-database.png)
+
+また送信したchildrenの内容はこのように格納されます！
+
+![送信先となるNotionのデータベースのchildren](/images/slack2notion/notion-children-content.gif)
+
+
+
