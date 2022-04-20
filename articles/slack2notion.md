@@ -35,7 +35,9 @@ https://docs.google.com/presentation/d/1jQAVqMSoIRhWCdbuXKOb62Od5qH1tEaElOYKt_Rs
 
 ![slack-interactive-componentsの元となるメッセージ](/images/slack2notion/message.png)
 
-```
+↑こちらの内容を送信すると↓のような値が送られます。
+
+```json
 {
 	"team": {
 		"id": "Tから始まるワークスペースのID",
@@ -134,3 +136,77 @@ response_urlに対してPOSTを送ると結果がうまくいったかどうか�
 ↓こちらのようになります！
 
 ![slack-interactive-componentsの元となるメッセージ](/images/slack2notion/message2.png)
+
+
+### APIの連携について
+
+1. SlackのInteractiveComponentsから実装したAPIに送信
+2. APIで値を受け取ったら、送られてきたJSONをパース
+3. 事前に登録されたNotionのDatabaseに向けて2の値を`POST https://api.notion.com/v1/pages` で送信
+
+今回については、Laravelで実装しましたが、公式SDKはありません。
+そのため、3については、公式ドキュメントに従って次のようにして送信しました。
+送信先のカラムに合わせてカラム名を指している「タスク名」は名前を変えたり、送信の際にもっと他のカラムの値も指定したいなどがあれば指定してみてください！
+
+
+```php:Notionに対するPOST
+    private function savingNotionTask(string $channelId, string $message, string $databaseId)
+    {
+        $client = new \GuzzleHttp\Client();
+        $NOTION_API_KEY = env('NOTION_SECRET'); // NotionのAPIのキーを環境変数で入れています
+        $body = '{
+            "parent": { "database_id": "'.$databaseId.'" },
+            "properties": {
+                "タスク名": { // ←ここがカラムのタイトルに当たります。
+                    "title": [
+                        {
+                            "text": {
+                                "content": "'.$channelId.'-'.mb_substr(($message), 0, 30).'"
+                            }
+                        }
+                    ]
+                }
+            },
+            "children": [
+                {
+                    "object": "block",
+                    "type": "heading_2",
+                    "heading_2": {
+                        "rich_text": [{ "type": "text", "text": { "content": "Slackから追加されたタスク" } }]
+                    }
+                },
+                {
+                    "object": "block",
+                    "type": "paragraph",
+                    "paragraph": {
+                        "rich_text": [
+                            {
+                                "type": "text",
+                                "text": {
+                                    "content": "'.str_replace("\n", "\\n", $message).'"
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
+        }';
+        $response = $client->request(
+            'POST',
+            'https://api.notion.com/v1/pages',
+            [
+                'body' => $body,
+                'headers' => [
+                  'Accept' => 'application/json',
+                  'Authorization' => 'Bearer '.$NOTION_API_KEY,
+                  'Content-Type' => 'application/json',
+                  'Notion-Version' => '2022-02-22', // ここについては古いバージョンになっているとエラーとなって動作しません。非公式SDKがこの仕様の餌食となっていることがあります
+                ],
+          ]
+        );
+    }
+```
+
+送信先のページは次のようになっています！
+
+![送信先となるNotionのデータベース](/images/slack2notion/sending-notion-database.png)
