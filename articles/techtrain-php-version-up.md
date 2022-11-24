@@ -43,12 +43,3 @@ TechTrain(運営会社: 株式会社TechBowl)では一人一人の良いもの�
 
 [[募集要項]フロントエンドエンジニア(テックリード)](https://techbowl.notion.site/f7b7e112dee0408b9fd6c1117dfa0599)
 [[募集要項]バックエンドエンジニア(テックリード)](https://techbowl.notion.site/2609680bf7dc4ceea3b094d744fdcd53)
-
-気になる方はぜひMeetyで僕と話してもらえると嬉しいです！（雑談でも可能ですw）
-
-# Meety一覧
-
-[PHPの辛みと戦ってきた方々へ。黒魔術について話しませんか？w](https://meety.net/matches/ZPHdFHFtUXvd)
-[最近のエンジニア教育に興味がある](https://meety.net/matches/RXTcVUsIJAHL)
-[スタートアップに転職したのはなぜか](https://meety.net/matches/OSiPPnHidWdO)
-[サウナの良さをただただ語り合う](https://meety.net/matches/KCjgvMPtuRAg)
