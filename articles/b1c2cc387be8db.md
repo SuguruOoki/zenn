@@ -3,7 +3,8 @@ title: "[AWS|GoogleWorkspace]メール認証規制強化への対応(SPF, DKIM, 
 emoji: "🕌"
 type: "tech" # tech: 技術記事 / idea: アイデア
 topics: ["aws", "googleworkspace"]
-published: false
+published: true
+publication_name: "techtrain_blog"
 ---
 
 # 前提
