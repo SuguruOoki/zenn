@@ -45,6 +45,7 @@ https://maps.app.goo.gl/Kkuio7F8XuroaKwEA
 型システムの話を型周りに詳しい先輩方の目の前で発表するの、本当に心が折れそうでしたw
 
 https://x.com/kanbo0605/status/1804425375751246253
+https://speakerdeck.com/suguruooki/an-tatinophpnoxing-sisutemuhasugoizotu
 
 
 ![demo](/images/php-conference-fukuoka-2024/tweet-kanbo.png)
