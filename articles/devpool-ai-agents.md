@@ -7,7 +7,7 @@ published: false
 publication_name: "dress_code"
 ---
 
-こんにちは！ Dress Code でプロダクトエンジニアをしているスーです。
+こんにちは！ Dress Code でプロダクトエンジニアをしているスー（[@suguru_ohki](https://x.com/suguru_ohki)）です。
 
 最近、Git worktree で作業ディレクトリを分けて、Codex と Claude Code にそれぞれ実装をお願いすることが増えました。
 
