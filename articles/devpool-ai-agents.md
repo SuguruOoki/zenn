@@ -4,6 +4,7 @@ emoji: "🚦"
 type: "tech"
 topics: ["go", "macos", "claudecode", "codex", "git"]
 published: false
+publication_name: "dress_code"
 ---
 
 こんにちは！ Dress Code でプロダクトエンジニアをしている大木です。
