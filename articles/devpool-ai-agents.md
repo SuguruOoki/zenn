@@ -3,7 +3,7 @@ title: "Codex と Claude Code が同時に型チェックを始めるので、de
 emoji: "🚦"
 type: "tech"
 topics: ["go", "macos", "claudecode", "codex", "git"]
-published: false
+published: true
 publication_name: "dress_code"
 ---
 
