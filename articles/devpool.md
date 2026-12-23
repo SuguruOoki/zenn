@@ -1,5 +1,5 @@
 ---
-title: "Git worktree を増やしても、Mac のメモリは増えない。AI エージェントの検証を束ねる devpool"
+title: "Codex と Claude Code が同時に型チェックを始めるので、devpool を作った"
 emoji: "🚦"
 type: "tech"
 topics: ["go", "macos", "claudecode", "codex", "git"]
