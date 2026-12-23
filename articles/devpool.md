@@ -6,7 +6,7 @@ topics: ["go", "macos", "claudecode", "codex", "git"]
 published: false
 ---
 
-こんにちは！ Dress Codeで人事労務や給与まわりの開発をしている大木です。
+こんにちは！ Dress Code でプロダクトエンジニアをしている大木です。
 
 普段は Codex と Claude Code にそれぞれ Git worktree を渡して、複数の作業を並行して進めています。片方がコードを書いている間に、もう片方がテストを回す。うまくかみ合うと快適です。
 
